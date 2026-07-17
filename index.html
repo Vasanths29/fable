@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEACON India — India's Largest SOLIDWORKS &amp; 3DEXPERIENCE Works Reseller</title>
+  <meta name="description" content="BEACON (Best Engineering Aids & Consultancies Pvt. Ltd.) — India's largest SOLIDWORKS & 3DEXPERIENCE Works reseller. 3D Design, Simulation, Manufacturing, Data Management & Collaboration for 4,500+ customers across 9 locations since 2001." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0a0b'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial' font-weight='bold' fill='%23ff4d2e' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <span class="preloader__word">BEACON<span class="accent">.</span></span>
+      <span class="preloader__count" id="preloaderCount">0</span>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-hover>BEACON<span class="accent">.</span><span class="nav__logo-sub">INDIA</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#products" data-hover>Products</a>
+      <a href="#solutions" data-hover>Solutions</a>
+      <a href="#industries" data-hover>Industries</a>
+      <a href="#training" data-hover>Training</a>
+      <a href="#testimonials" data-hover>Customers</a>
+      <a href="#company" data-hover>Company</a>
+      <a href="#locations" data-hover>Locations</a>
+    </nav>
+    <div class="nav__right">
+      <a href="#contact" class="btn btn--small" data-hover><span>Request a Demo</span></a>
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#industries">Industries</a>
+      <a href="#training">Training</a>
+      <a href="#testimonials">Customers</a>
+      <a href="#company">Company</a>
+      <a href="#locations">Locations</a>
+      <a href="#contact" class="mobile-menu__cta">Request a Demo</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span>+91 97394 25765</span>
+      <span>Bengaluru · Pune · Mumbai · Chennai · Ahmedabad · Hyderabad · Goa · Aurangabad · Nashik</span>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal"><span class="tick"></span>India's Largest SOLIDWORKS &amp; 3DEXPERIENCE Works Reseller — since 2001</p>
+        <h1 class="hero__title">
+          <span class="hero__line"><span>Design.</span></span>
+          <span class="hero__line"><span>Simulate.</span></span>
+          <span class="hero__line"><span>Manufacture<span class="accent">.</span></span></span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__sub reveal">We empower engineers and manufacturers with comprehensive tools for <strong>3D Design, Simulation, Manufacturing, Data Management &amp; Collaboration</strong> — backed by training, certification and expert technical support across India.</p>
+          <div class="hero__cta reveal">
+            <a href="#contact" class="btn btn--fill" data-hover><span>Request a Demo</span></a>
+            <a href="#products" class="btn btn--ghost" data-hover><span>Explore Solutions</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>SOLIDWORKS</span><i>✦</i><span>3DEXPERIENCE Works</span><i>✦</i><span>Formlabs 3D Printers</span><i>✦</i><span>SWOOD by EFICAD</span><i>✦</i><span>CAD · CAM · CAE</span><i>✦</i>
+        <span>SOLIDWORKS</span><i>✦</i><span>3DEXPERIENCE Works</span><i>✦</i><span>Formlabs 3D Printers</span><i>✦</i><span>SWOOD by EFICAD</span><i>✦</i><span>CAD · CAM · CAE</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" id="stats">
+      <div class="stats__grid">
+        <div class="stat reveal">
+          <span class="stat__num"><span data-count="20">0</span>+</span>
+          <span class="stat__label">Years serving the mechanical engineering community</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num"><span data-count="4500">0</span>+</span>
+          <span class="stat__label">Customers empowered across India</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num"><span data-count="50000">0</span>+</span>
+          <span class="stat__label">Engineers trained &amp; certified</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num"><span data-count="9">0</span></span>
+          <span class="stat__label">Strategic locations in 6 Indian states</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTS ============ -->
+    <section class="section products" id="products">
+      <div class="section__head">
+        <span class="section__index reveal">01</span>
+        <h2 class="section__title reveal-lines">What we bring<br />to your bench<span class="accent">.</span></h2>
+        <p class="section__desc reveal">A complete portfolio for product development — from the first sketch to the final part.</p>
+      </div>
+
+      <div class="product-cards">
+        <article class="product-card reveal" data-tilt>
+          <span class="product-card__num">P—01</span>
+          <h3>SOLIDWORKS<br />3D CAD</h3>
+          <p>The world's most trusted 3D design platform. Powerful, intuitive tools for part and assembly modelling, drawings and design validation — the standard of the mechanical engineering community.</p>
+          <ul>
+            <li>3D Design &amp; Drafting</li>
+            <li>Simulation &amp; Flow Analysis</li>
+            <li>PDM &amp; Documentation</li>
+          </ul>
+          <span class="product-card__arrow" aria-hidden="true">→</span>
+        </article>
+
+        <article class="product-card reveal" data-tilt>
+          <span class="product-card__num">P—02</span>
+          <h3>3DEXPERIENCE<br />Works</h3>
+          <p>The ease-of-use of SOLIDWORKS with best-of-breed applications on the 3DEXPERIENCE platform. Securely share data and collaborate from anywhere, at any time, on any device.</p>
+          <ul>
+            <li>Cloud Collaboration</li>
+            <li>Next-gen Enterprise Solution</li>
+            <li>Connected Product Development</li>
+          </ul>
+          <span class="product-card__arrow" aria-hidden="true">→</span>
+        </article>
+
+        <article class="product-card reveal" data-tilt>
+          <span class="product-card__num">P—03</span>
+          <h3>Formlabs<br />3D Printers</h3>
+          <p>Our partnership with Formlabs — the largest supplier of professional SLA 3D printers. Form 4 &amp; 4B: blazing-fast masked SLA printing with an industry-leading materials library.</p>
+          <ul>
+            <li>Professional SLA &amp; SLS</li>
+            <li>Rapid Prototyping</li>
+            <li>Accurate Print Engine</li>
+          </ul>
+          <span class="product-card__arrow" aria-hidden="true">→</span>
+        </article>
+
+        <article class="product-card reveal" data-tilt>
+          <span class="product-card__num">P—04</span>
+          <h3>SWOOD<br />by EFICAD</h3>
+          <p>3D parametric design for the wood manufacturing industry. Create custom wood projects, furniture and cabinets; manage materials, automate tasks and generate reports — inside SOLIDWORKS.</p>
+          <ul>
+            <li>Furniture Modelling</li>
+            <li>Interior Fittings</li>
+            <li>Woodworking CAM</li>
+          </ul>
+          <span class="product-card__arrow" aria-hidden="true">→</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SOLUTIONS / CAPABILITIES ============ -->
+    <section class="section solutions" id="solutions">
+      <div class="section__head">
+        <span class="section__index reveal">02</span>
+        <h2 class="section__title reveal-lines">One partner.<br />Every capability<span class="accent">.</span></h2>
+        <p class="section__desc reveal">Industry solutions covering the full spectrum of design and manufacturing technology.</p>
+      </div>
+
+      <ul class="capability-list">
+        <li class="capability reveal" data-hover><span class="capability__idx">01</span><span class="capability__name">CAD — 3D Design</span><span class="capability__tag">Model anything</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">02</span><span class="capability__name">CAM — Manufacturing</span><span class="capability__tag">Design to machine</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">03</span><span class="capability__name">CAE — Simulation</span><span class="capability__tag">Validate early</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">04</span><span class="capability__name">Design Automation</span><span class="capability__tag">Engineer faster</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">05</span><span class="capability__name">Design Validation</span><span class="capability__tag">Prove performance</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">06</span><span class="capability__name">Data Management</span><span class="capability__tag">One source of truth</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">07</span><span class="capability__name">Documentation</span><span class="capability__tag">Communicate clearly</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">08</span><span class="capability__name">3D Printing</span><span class="capability__tag">Prototype overnight</span></li>
+        <li class="capability reveal" data-hover><span class="capability__idx">09</span><span class="capability__name">Productivity Tools</span><span class="capability__tag">Do more with less</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ INDUSTRIES ============ -->
+    <section class="section industries" id="industries">
+      <div class="section__head">
+        <span class="section__index reveal">03</span>
+        <h2 class="section__title reveal-lines">Built for the people<br />who build things<span class="accent">.</span></h2>
+        <p class="section__desc reveal">From automotive and aerospace to energy, electronics and consumer products — two decades of cross-industry expertise.</p>
+      </div>
+
+      <div class="industry-chips reveal">
+        <span class="chip" data-hover>Automotive</span>
+        <span class="chip" data-hover>Aerospace</span>
+        <span class="chip" data-hover>Alternate Energy</span>
+        <span class="chip" data-hover>Consumer Products</span>
+        <span class="chip" data-hover>Engineering Services</span>
+        <span class="chip" data-hover>Hi-Tech Electronics</span>
+        <span class="chip" data-hover>Heavy Machinery &amp; Equipment</span>
+        <span class="chip" data-hover>Manufacturing</span>
+        <span class="chip" data-hover>Mold, Tool &amp; Die</span>
+        <span class="chip" data-hover>Packaging Machinery</span>
+        <span class="chip" data-hover>Process &amp; Plant</span>
+      </div>
+    </section>
+
+    <!-- ============ TRAINING / WHY BEACON ============ -->
+    <section class="section training" id="training">
+      <div class="training__split">
+        <div class="training__left">
+          <span class="section__index reveal">04</span>
+          <h2 class="section__title reveal-lines">More than software.<br />A capability partner<span class="accent">.</span></h2>
+          <p class="section__desc reveal">Software is only the start. BEACON stands behind every license with hands-on support, deep technical knowledge and a practical approach to solving real-world engineering challenges.</p>
+          <a href="#contact" class="btn btn--fill reveal" data-hover><span>Talk to an Expert</span></a>
+        </div>
+        <div class="training__right">
+          <div class="feature reveal">
+            <span class="feature__num">A</span>
+            <div>
+              <h3>Training &amp; Certification</h3>
+              <p>Extensive SOLIDWORKS training and certification programs that have empowered 50,000+ engineers — from fundamentals to advanced simulation.</p>
+            </div>
+          </div>
+          <div class="feature reveal">
+            <span class="feature__num">B</span>
+            <div>
+              <h3>Expert Technical Support</h3>
+              <p>Local sales and technical support offices in 9 cities. Real engineers on call, who understand the Indian manufacturing landscape.</p>
+            </div>
+          </div>
+          <div class="feature reveal">
+            <span class="feature__num">C</span>
+            <div>
+              <h3>Proven Outcomes</h3>
+              <p>Case studies across industries show faster product development cycles, improved collaboration and design quality on par with global standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section testimonials" id="testimonials">
+      <div class="section__head">
+        <span class="section__index reveal">05</span>
+        <h2 class="section__title reveal-lines">In their words<span class="accent">.</span></h2>
+      </div>
+
+      <div class="quote-slider" id="quoteSlider">
+        <figure class="quote is-active">
+          <blockquote>"SOLIDWORKS is the best and preferred solution for oil and gas equipment product design — an all-in-one package integrating CAD, Simulation and Flow Analysis."</blockquote>
+          <figcaption>Manager — Operations, <strong>INDUS UTH HF Mixing Systems Pvt. Ltd.</strong></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>"When the complexity, variety and scale increased, we selected SOLIDWORKS as our design partner."</blockquote>
+          <figcaption>Engineering Leader, <strong>BEACON Customer</strong></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>"SOLIDWORKS brings design refinement, efficiency and manufacturability — helping us validate products that meet exactly what the customer expects."</blockquote>
+          <figcaption>Design Head, <strong>BEACON Customer</strong></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>"3D SOLIDWORKS has helped us achieve design quality that is on par with global standards."</blockquote>
+          <figcaption>Product Development Team, <strong>BEACON Customer</strong></figcaption>
+        </figure>
+        <div class="quote-slider__dots" id="quoteDots"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMPANY ============ -->
+    <section class="section company" id="company">
+      <div class="company__inner">
+        <span class="section__index reveal">06</span>
+        <p class="company__big reveal-lines">Best Engineering Aids &amp; Consultancies Pvt. Ltd. — <em>BEACON</em> — was founded in <em>2001</em> and has grown into India's largest reseller of SOLIDWORKS &amp; 3DEXPERIENCE Works, a trusted leader in CAD, CAM, CAE and 3D printing technologies, and the premier destination for cutting-edge design &amp; manufacturing solutions.</p>
+        <div class="company__meta reveal">
+          <div><span>Founded</span><strong>2001</strong></div>
+          <div><span>Headquarters</span><strong>Bengaluru, Karnataka</strong></div>
+          <div><span>Presence</span><strong>6 states · 9 cities</strong></div>
+          <div><span>Community</span><strong>4,500+ customers · 50,000+ engineers</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCATIONS ============ -->
+    <section class="section locations" id="locations">
+      <div class="section__head">
+        <span class="section__index reveal">07</span>
+        <h2 class="section__title reveal-lines">Nine cities.<br />One standard of support<span class="accent">.</span></h2>
+        <p class="section__desc reveal">SOLIDWORKS sales &amp; technical support offices across Karnataka, Maharashtra, Gujarat, Tamil Nadu, Telangana and Goa.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location reveal">
+          <h3>Bengaluru <span class="location__hq">HQ</span></h3>
+          <p>#365/8, Ground Floor, "Hasmitha Avenue", 16th Main, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560041</p>
+        </div>
+        <div class="location reveal">
+          <h3>Chennai</h3>
+          <p>No 306, Karunaa Conclave, 3rd Floor, AD Block, Shanthi Colony, Anna Nagar, Chennai 600040</p>
+        </div>
+        <div class="location reveal">
+          <h3>Ahmedabad</h3>
+          <p>501, 5th Floor, Connekt Coworking Space, Gala Argos, Netaji Rd, Ellisbridge, Ahmedabad, Gujarat 380006</p>
+        </div>
+        <div class="location reveal">
+          <h3>Hyderabad</h3>
+          <p>Wellwork Workspaces, L1-1017 A/B, Lower Ground Floor, Vasavi MPM Grand, Ameerpet, Hyderabad, Telangana 500073</p>
+        </div>
+        <div class="location reveal">
+          <h3>Nashik</h3>
+          <p>Enso Co-Working Space, 4th Floor, Samarth House, Opp. Titan World, Mahatma Nagar, Nashik 422005</p>
+        </div>
+        <div class="location reveal">
+          <h3>Pune</h3>
+          <p>SOLIDWORKS sales &amp; technical support office, Pune, Maharashtra</p>
+        </div>
+        <div class="location reveal">
+          <h3>Mumbai</h3>
+          <p>SOLIDWORKS sales &amp; technical support office, Mumbai, Maharashtra</p>
+        </div>
+        <div class="location reveal">
+          <h3>Aurangabad</h3>
+          <p>SOLIDWORKS sales &amp; technical support office, Aurangabad, Maharashtra</p>
+        </div>
+        <div class="location reveal">
+          <h3>Goa</h3>
+          <p>SOLIDWORKS sales &amp; technical support office, Goa</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA / CONTACT ============ -->
+    <section class="cta" id="contact">
+      <canvas id="ctaCanvas" class="cta__canvas" aria-hidden="true"></canvas>
+      <div class="cta__inner">
+        <h2 class="cta__title reveal-lines">Ready to build<br />what's next<span class="accent">?</span></h2>
+        <p class="reveal">Request a demo, get a quote, or just talk shop with an engineer who gets it.</p>
+        <div class="cta__actions reveal">
+          <a href="tel:+919739425765" class="btn btn--fill btn--big" data-hover><span>+91 97394 25765</span></a>
+          <a href="https://beacon-india.com/request-a-demo/" class="btn btn--ghost btn--big" data-hover target="_blank" rel="noopener"><span>Request a Demo ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__logo">BEACON<span class="accent">.</span></span>
+        <p>Best Engineering Aids &amp; Consultancies Pvt. Ltd.<br />India's largest SOLIDWORKS &amp; 3DEXPERIENCE Works reseller since 2001.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Products</h4>
+        <a href="#products">SOLIDWORKS 3D CAD</a>
+        <a href="#products">3DEXPERIENCE Works</a>
+        <a href="#products">Formlabs 3D Printers</a>
+        <a href="#products">SWOOD by EFICAD</a>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#company">About BEACON</a>
+        <a href="#training">Training &amp; Certification</a>
+        <a href="#testimonials">Customer Testimonials</a>
+        <a href="https://careers.beacon-india.com/beacon-india/" target="_blank" rel="noopener">Careers ↗</a>
+      </div>
+      <div class="footer__col">
+        <h4>Reach us</h4>
+        <a href="tel:+919739425765">+91 97394 25765</a>
+        <a href="https://beacon-india.com" target="_blank" rel="noopener">beacon-india.com ↗</a>
+        <span class="footer__cities">Bengaluru · Pune · Mumbai · Chennai · Ahmedabad · Hyderabad · Goa · Aurangabad · Nashik</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Best Engineering Aids &amp; Consultancies Pvt. Ltd. All rights reserved.</span>
+      <span>Concept redesign — content from beacon-india.com</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
