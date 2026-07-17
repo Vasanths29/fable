@@ -448,6 +448,133 @@ body::after {
   max-width: 16rem;
 }
 
+/* ============ Media (images) ============ */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-3);
+  display: block;
+}
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  filter: saturate(0.85) contrast(1.05);
+  transition: transform 0.8s var(--ease), filter 0.6s;
+  will-change: transform;
+}
+.media:hover img { filter: saturate(1.05) contrast(1.05); }
+/* Parallax images are moved every frame by JS — a transform transition would smear */
+.media img[data-parallax] { transition: filter 0.6s; }
+.product-card:hover .media img { transform: scale(1.06); }
+/* Blueprint-style placeholder shown behind images & when an image fails */
+.media__ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 55%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    var(--bg-3);
+  background-size: auto, 28px 28px, 28px 28px, auto;
+}
+.media__ph::after {
+  content: "◇";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--ink-faint);
+}
+.media.is-fallback img { display: none; }
+
+.media--card { aspect-ratio: 16 / 10; margin: -2.2rem -1.8rem 0.4rem; border-radius: 0; }
+.media--band { position: absolute; inset: 0; border-radius: 0; }
+.media--portrait { aspect-ratio: 4 / 5; }
+.media--wide { aspect-ratio: 16 / 9; margin-bottom: 2.2rem; }
+.media--stack1 { aspect-ratio: 4 / 3; width: 78%; }
+.media--stack2 { aspect-ratio: 4 / 3; width: 58%; margin: -18% 0 0 auto; outline: 6px solid var(--bg-2); }
+
+/* ============ Image band ============ */
+.image-band {
+  position: relative;
+  height: clamp(320px, 55vh, 560px);
+  overflow: hidden;
+}
+.image-band .media--band img { height: 120%; }
+.image-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(10,10,11,0.55), rgba(10,10,11,0.1) 40%, rgba(10,10,11,0.75));
+  pointer-events: none;
+}
+.image-band__caption {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 2rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+.image-band__tag {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.image-band__caption p {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ============ Partners strip ============ */
+.partners {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.6rem var(--pad);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.partners__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.partners__row {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.partner {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+  transition: color 0.35s;
+  white-space: nowrap;
+}
+.partner:hover { color: var(--ink); }
+
 /* ============ Sections (shared) ============ */
 .section { padding: calc(var(--pad) * 2) var(--pad); }
 
@@ -595,7 +722,49 @@ body::after {
 .capability:hover .capability__name,
 .capability:hover .capability__tag { color: #fff; }
 
+/* ============ Process ============ */
+.process { background: var(--bg); }
+.process__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.process-step {
+  background: var(--bg);
+  padding: 2.2rem 1.8rem 2.6rem;
+  position: relative;
+  transition: background 0.4s;
+}
+.process-step:hover { background: var(--bg-2); }
+.process-step__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-faint);
+  display: block;
+  margin-bottom: 1.4rem;
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.process-step:hover .process-step__num { -webkit-text-stroke-color: var(--accent); }
+.process-step h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+.process-step p { color: var(--ink-dim); font-size: 0.9rem; }
+
 /* ============ Industries ============ */
+.industries__split {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: calc(var(--pad) * 1.2);
+  align-items: start;
+}
 .industry-chips {
   display: flex;
   flex-wrap: wrap;
@@ -719,7 +888,14 @@ body::after {
 
 /* ============ Company ============ */
 .company { background: var(--bg-2); }
+.company__split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: calc(var(--pad) * 1.5);
+  align-items: center;
+}
 .company__inner { max-width: 70rem; }
+.company__media { position: relative; }
 .company__big {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3.6vw, 2.9rem);
@@ -751,6 +927,115 @@ body::after {
   font-weight: 600;
   font-size: 1.02rem;
 }
+
+/* ============ Resources ============ */
+.resources { background: var(--bg); }
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.resource {
+  background: var(--bg);
+  padding: 2rem 1.8rem 2.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: background 0.4s;
+  overflow: hidden;
+}
+.resource::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.resource:hover { background: var(--bg-2); }
+.resource:hover::after { transform: scaleX(1); }
+.resource__kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.resource h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.resource p { color: var(--ink-dim); font-size: 0.88rem; flex-grow: 1; }
+.resource__arrow {
+  font-size: 1.2rem;
+  color: var(--ink-faint);
+  transition: color 0.3s, transform 0.4s var(--ease);
+}
+.resource:hover .resource__arrow { color: var(--accent); transform: translate(4px, -4px); }
+
+/* ============ FAQ ============ */
+.faq { background: var(--bg-2); }
+.faq__list { max-width: 56rem; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  transition: color 0.3s, padding-left 0.4s var(--ease);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--accent); padding-left: 0.8rem; }
+.faq-item__icon {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--accent);
+  transition: transform 0.4s var(--ease);
+  flex-shrink: 0;
+}
+.faq-item[open] .faq-item__icon { transform: rotate(45deg); }
+.faq-item > p {
+  padding: 0 0.3rem 1.6rem;
+  color: var(--ink-dim);
+  max-width: 46rem;
+}
+
+/* ============ Back to top ============ */
+.to-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 8900;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(16, 16, 18, 0.8);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s var(--ease), border-color 0.3s, color 0.3s;
+}
+.to-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.to-top:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ============ Locations ============ */
 .location-grid {
@@ -875,16 +1160,33 @@ body::after {
 }
 .reveal.is-in { opacity: 1; transform: translateY(0); }
 
+/* The hidden state must NOT use clip-path: a fully clipped element has
+   zero visible area, so IntersectionObserver never reports it as
+   intersecting and the title stays invisible forever. Hide with
+   opacity/transform only; the clip wipe runs as a keyframe animation
+   once the element is observed. */
 .reveal-lines {
   opacity: 0;
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(20px);
-  transition: opacity 0.9s var(--ease), clip-path 1s var(--ease), transform 1s var(--ease);
+  transform: translateY(30px);
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
 }
 .reveal-lines.is-in {
   opacity: 1;
-  clip-path: inset(0 0 -10% 0);
   transform: translateY(0);
+  animation: wipeIn 1s var(--ease) both;
+}
+@keyframes wipeIn {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Stagger children inside grids */
@@ -900,6 +1202,12 @@ body::after {
   .product-cards { grid-template-columns: repeat(2, 1fr); }
   .footer__top { grid-template-columns: 1fr 1fr; }
   .training__split { grid-template-columns: 1fr; }
+  .process__grid { grid-template-columns: repeat(2, 1fr); }
+  .resource-grid { grid-template-columns: repeat(2, 1fr); }
+  .industries__split { grid-template-columns: 1fr; }
+  .media--portrait { aspect-ratio: 16 / 9; max-width: 40rem; }
+  .company__split { grid-template-columns: 1fr; }
+  .company__media { max-width: 34rem; }
 }
 
 @media (max-width: 820px) {
@@ -922,6 +1230,11 @@ body::after {
   .footer__top { grid-template-columns: 1fr; }
   .company__meta { grid-template-columns: 1fr 1fr; }
   .quote-slider { min-height: 26rem; }
+  .process__grid { grid-template-columns: 1fr; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .partners { gap: 1.2rem; }
+  .partners__row { gap: 1.2rem; }
+  .partner { font-size: 0.9rem; }
 }
 
 /* ============ Reduced motion ============ */

@@ -316,6 +316,36 @@
     draw();
   }
 
+  /* ---------- Image parallax ---------- */
+  const parallaxImgs = document.querySelectorAll("[data-parallax]");
+  if (parallaxImgs.length && !prefersReducedMotion) {
+    let ticking = false;
+    const applyParallax = () => {
+      const vh = window.innerHeight;
+      parallaxImgs.forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5-ish
+        img.style.transform = `translateY(${(-progress * 6).toFixed(2)}%) scale(1.12)`;
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(applyParallax);
+      }
+    }, { passive: true });
+    applyParallax();
+  }
+
+  /* ---------- Back to top ---------- */
+  const toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", () => {
+    toTop.classList.toggle("is-visible", window.scrollY > window.innerHeight);
+  }, { passive: true });
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }));
+
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
